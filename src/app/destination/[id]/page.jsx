@@ -8,7 +8,9 @@ const DestinationDetailsPage = async ({ params }) => {
     headers: await headers(),
   });
 
-  const res = await fetch(`http://localhost:5000/destination/${id}`, {
+  const API_SERVER_URL = process.env.API_SERVER_URL || 'http://localhost:5000';
+
+  const res = await fetch(`${API_SERVER_URL}/destination/${id}`, {
     headers: {
       authorization: `Bearer ${token}`,
     },
